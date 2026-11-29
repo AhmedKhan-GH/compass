@@ -9,13 +9,13 @@ import { DEFAULT_THEME, THEME_SCRIPT } from "@compass/ui";
 
 export const metadata: Metadata = {
   title: { default: "Compass", template: "%s · Compass" },
-  // The approved mark (copied unchanged by scripts/sync-assets.mjs) and PNGs rendered from it in public/icons/.
+  // The approved mark and PNG icons load from the central organization assets site.
   icons: {
     icon: [
-      { url: "/sternbild/marks/compass-icon-minerals.svg", type: "image/svg+xml" },
-      { url: "/icons/compass-icon-minerals-32.png", sizes: "32x32", type: "image/png" },
+      { url: "https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals.svg", type: "image/svg+xml" },
+      { url: "https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals-32.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [{ url: "/icons/compass-icon-minerals-180.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals-180.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

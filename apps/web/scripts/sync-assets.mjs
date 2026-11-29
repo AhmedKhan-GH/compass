@@ -2,8 +2,6 @@
 // The release's CSS reaches its fonts at ../../assets/fonts/, so the copy keeps that shape:
 //   public/sternbild/design/1.0.0/sternbild.css
 //   public/sternbild/assets/fonts/
-// The approved app marks in vendor/sternbild/marks/ are checked against their checksums and copied unchanged to
-//   public/sternbild/marks/
 // The theme files of packages/ui go to public/sternbild/themes/, for the circuit viewer.
 // Then copies the browser assets of the circuit viewer (public/circuit/viewer.html), which runs in a sandboxed
 // frame and so cannot use the app's bundle:
@@ -84,8 +82,3 @@ const themes = path.resolve(web, "../../packages/ui/src/themes");
 await mkdir(path.join(target, "themes"), { recursive: true });
 for (const name of await readdir(themes))
   if (name.endsWith(".css")) await cp(path.join(themes, name), path.join(target, "themes", name));
-
-// The approved marks, unchanged.
-const marks = path.resolve(web, "../../vendor/sternbild/marks");
-await mkdir(path.join(target, "marks"), { recursive: true });
-for (const name of await verify(marks)) await cp(path.join(marks, name), path.join(target, "marks", name));
