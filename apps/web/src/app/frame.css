@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Compass Display";
+  src: url("/fonts/CompassDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* A larger command bar: the founder found the default too small for the Compass mark and name.
    The doubled :root outranks the style release, which loads after this file. */
 :root:root {
@@ -9,7 +17,12 @@
 }
 
 .sb-wordmark-link.brand .sb-wordmark {
+  font-family: "Compass Display", var(--sb-font-family-display);
   font-size: var(--sb-font-size-heading);
+  letter-spacing: 0;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+  font-synthesis: none;
 }
 
 .sb-wordmark-link.brand .brand-mark {
@@ -17,7 +30,7 @@
   height: 32px;
 }
 
-/* Category, course, concept and lesson names use the text face, in their own case. The Sternbild display face is only for the app's name. */
+/* Category, course, concept and lesson names use the text face, in their own case. The display face is only for the app's wordmark. */
 .lesson-head .lesson-title,
 .course-title,
 .sb-page-title,

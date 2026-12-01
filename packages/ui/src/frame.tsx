@@ -32,7 +32,7 @@ export function CommandBar({ children, label = "Command bar" }: { children: Reac
   );
 }
 
-/** The application's name in Sternbild Display. */
+/** The application's wordmark in its display face. */
 export function Wordmark({ children }: { children: ReactNode }) {
   return <span className="sb-wordmark">{children}</span>;
 }
