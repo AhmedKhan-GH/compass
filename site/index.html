@@ -62,8 +62,6 @@
   .brand span { font: 17px/1 var(--display); letter-spacing: .22em; padding-top: 2px; }
   nav .links { display: flex; gap: 26px; margin-left: auto; color: var(--secondary); font: 13px/1 var(--display); letter-spacing: .18em; text-transform: uppercase; }
   nav .links a:hover { color: var(--parchment); }
-  /* The Sternbild name is set in the Bold weight, as in the Sternbild lockup. */
-  nav .links .sb-name { font-family: "Sternbild Display Bold", var(--display); }
   nav .btn { padding: 10px 16px 9px; font-size: 12px; }
 
   /* Hero, lit as on the Caliper site: a fall of light from above and five beams along the seal's construction
@@ -113,14 +111,16 @@
     .wrap { padding: 0 18px; }
   }
 </style>
+<script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
 </head>
 <body>
+<sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
+
 
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><img src="https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals.svg" alt=""><span>COMPASS</span></a>
     <div class="links">
-      <a class="sb-name" href="https://sternbild.org">Sternbild ↗</a>
     </div>
     <span class="btn btn-soon" role="button" aria-disabled="true" title="Download in preparation">Download</span>
   </div>
