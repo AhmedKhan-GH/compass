@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://ahmedkhan-gh.github.io/compass/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+  @font-face { font-family: "Compass Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/CompassDisplay-Regular.woff2") format("woff2"); font-display: swap; }
   @font-face { font-family: "Sternbild Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
-  @font-face { font-family: "Sternbild Display Bold"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Bold.woff2") format("woff2"); font-display: swap; }
   @font-face { font-family: "Plex Condensed"; src: url("assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
 
   /* The Sternbild palette, as on the Caliper site. */
@@ -45,11 +45,10 @@
   img { display: block; max-width: 100%; height: auto; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
 
-  /* Buttons: inscriptional caps on a ruled plate. */
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px 11px; font: 14px/1 var(--display);
+  /* Buttons: tracked caps on a ruled plate. */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px 11px; font: 14px/1 var(--text);
          letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background .15s, color .15s; }
   /* A download that isn't out yet: greyed and not a link, as on the Caliper and Falcon sites. */
-  .btn .sep { font-family: var(--text); }   /* the display face has no middle dot */
   .btn-soon { color: var(--faint); background: var(--plate); border: 1px solid var(--rule); border-radius: 4px; opacity: .6; cursor: not-allowed; }
   .btn-ghost { color: var(--parchment); background: var(--plate); border: 1px solid var(--rule); border-radius: 4px; }
   .btn-ghost:hover { background: var(--plate-hover); border-color: var(--faint); }
@@ -68,16 +67,18 @@
   @media (prefers-reduced-motion: reduce) { .beam-layer { animation: none; opacity: .8; } }
   .hero .wrap { position: relative; }
   .hero-mark { width: 136px; height: 136px; margin: 0 auto 26px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); }
-  /* The name is the hero's headline; the trailing letter-space is padded on the left so the word sits centred. */
-  .hero h1 { font: clamp(44px, 10.5vw, 116px)/1 var(--display); letter-spacing: .16em; padding-left: .16em; margin: 0 auto;
-             font-weight: normal; text-transform: uppercase; text-shadow: 0 18px 44px rgba(0, 0, 0, .55); }
-  .tagline { font: clamp(15px, 2vw, 22px)/1.4 var(--display); letter-spacing: .2em; padding-left: .2em; text-transform: uppercase;
+  /* The name is the hero's headline in Compass Display with built-in kerning and no extra tracking. */
+  .hero h1 { font-family: "Compass Display", var(--display); font-size: clamp(44px, 10.5vw, 116px); line-height: 1;
+             letter-spacing: 0; padding-left: 0; margin: 0 auto; font-weight: normal;
+             font-kerning: normal; font-feature-settings: "kern" 1; font-synthesis: none;
+             text-transform: uppercase; text-shadow: 0 18px 44px rgba(0, 0, 0, .55); }
+  .tagline { font: clamp(15px, 2vw, 22px)/1.4 var(--text); letter-spacing: .2em; padding-left: .2em; text-transform: uppercase;
              color: var(--secondary); margin: 22px auto 26px; max-width: 980px; text-wrap: balance; }
   .lede { color: var(--secondary); font-size: clamp(17px, 1.9vw, 20px); max-width: 720px; margin: 0 auto 36px; text-wrap: pretty; }   /* as on the Caliper site */
   .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   button.btn { margin: 0; }
 
-  .chip { padding: 6px 13px 5px; border: 1px solid var(--rule); border-radius: 3px; background: var(--plate); font: 12px/1.4 var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--secondary); }
+  .chip { padding: 6px 13px 5px; border: 1px solid var(--rule); border-radius: 3px; background: var(--plate); font: 12px/1.4 var(--text); letter-spacing: .18em; text-transform: uppercase; color: var(--secondary); }
   /* The screenshot is the real macOS window: rounded like the desktop draws it, with its edge and shadow. */
   .shot { margin: 64px auto 0; max-width: 1100px; }
   .hero .shot { max-width: none; width: min(1220px, calc(100vw - 56px)); margin-left: 50%; transform: translateX(-50%); }
@@ -89,7 +90,7 @@
   .house img { height: 44px; width: auto; }
   .house-url { font: 15px/1 var(--text); letter-spacing: .04em; color: var(--faint); }
   .house:hover .house-url { color: var(--bronze-hover); }
-  footer .links { display: flex; gap: 22px; flex-wrap: wrap; font: 12px/1 var(--display); letter-spacing: .18em; text-transform: uppercase; }
+  footer .links { display: flex; gap: 22px; flex-wrap: wrap; font: 12px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
   footer a:hover { color: var(--parchment); }
 
   @media (max-width: 900px) {
@@ -108,7 +109,7 @@
 <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
 
 
-<sternbild-product-header name="Compass" home="#top" icon="https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals.svg">
+<sternbild-product-header name="Compass" font="compass" home="#top" icon="https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals.svg">
   <a href="docs/">Docs</a>
   <span data-style="outline" role="link" aria-disabled="true" title="Download in preparation">Download</span>
 </sternbild-product-header>
