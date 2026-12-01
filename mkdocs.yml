@@ -29,7 +29,7 @@ plugins:
   - awesome-nav
   - sternbild:
       icon: assets/brand/compass-icon-minerals.svg
-      # product_font: compass
+      product_font: compass
 markdown_extensions:
   - admonition
   - attr_list
