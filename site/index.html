@@ -55,14 +55,6 @@
   .btn-ghost:hover { background: var(--plate-hover); border-color: var(--faint); }
 
   /* Navigation */
-  nav { position: sticky; top: 0; z-index: 20; background: rgba(18, 17, 15, .86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule-faint); }
-  nav .wrap { display: flex; align-items: center; gap: 30px; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand img { width: 36px; height: 36px; }
-  .brand span { font: 17px/1 var(--display); letter-spacing: .22em; padding-top: 2px; }
-  nav .links { display: flex; gap: 26px; margin-left: auto; color: var(--secondary); font: 13px/1 var(--display); letter-spacing: .18em; text-transform: uppercase; }
-  nav .links a:hover { color: var(--parchment); }
-  nav .btn { padding: 10px 16px 9px; font-size: 12px; }
 
   /* Hero, lit as on the Caliper site: a fall of light from above and five beams along the seal's construction
      rays (0, 18 and 36 degrees either side of the upright), rising from one point. No round light. */
@@ -101,8 +93,6 @@
   footer a:hover { color: var(--parchment); }
 
   @media (max-width: 900px) {
-    nav .links { display: none; }
-    nav .btn { margin-left: auto; }
   }
   @media (max-width: 680px) {
   }
@@ -112,19 +102,15 @@
   }
 </style>
 <script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-bar.js"></script>
+<script src="https://ahmedkhan-gh.github.io/organization/shared/sternbild-product-header.js"></script>
 </head>
 <body>
 <sternbild-bar variant="product"><a href="https://ahmedkhan-gh.github.io/organization/">Sternbild</a></sternbild-bar>
 
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals.svg" alt=""><span>COMPASS</span></a>
-    <div class="links">
-    </div>
-    <span class="btn btn-soon" role="button" aria-disabled="true" title="Download in preparation">Download</span>
-  </div>
-</nav>
+<sternbild-product-header name="Compass" home="#top" icon="https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals.svg">
+  <span data-style="outline" role="link" aria-disabled="true" title="Download in preparation">Download</span>
+</sternbild-product-header>
 
 <header class="hero" id="top">
   <svg class="aura aura-defs" viewBox="0 0 1600 980" aria-hidden="true">
