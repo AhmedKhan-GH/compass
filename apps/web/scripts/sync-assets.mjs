@@ -1,51 +1,17 @@
-// Copies the pinned Sternbild release from vendor/ into public/, after checking it against its checksums.
-// The release's CSS reaches its fonts at ../../assets/fonts/, so the copy keeps that shape:
-//   public/sternbild/design/1.0.0/sternbild.css
-//   public/sternbild/assets/fonts/
-// The theme files of packages/ui go to public/sternbild/themes/, for the circuit viewer.
-// Then copies the browser assets of the circuit viewer (public/circuit/viewer.html), which runs in a sandboxed
+// Copies the browser assets of the circuit viewer (public/circuit/viewer.html), which runs in a sandboxed
 // frame and so cannot use the app's bundle:
+//   public/sternbild/themes/   the theme files of packages/ui
 //   public/vendor/digitaljs/   DigitalJS's browser build and licences
 //   public/vendor/elkjs/       the ELK layout and its worker
 //   public/vendor/fonts/       Source Code Pro (latin, 400), the release ships no mono font
+// Sternbild design tokens (sternbild.css) and brand fonts load from the central organization site.
 // Both target folders are ignored by git.
-import { createHash } from "node:crypto";
-import { cp, mkdir, readFile, readdir } from "node:fs/promises";
+import { cp, mkdir, readdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 
-export const STERNBILD_VERSION = "1.0.0";
-
 const web = path.resolve(import.meta.dirname, "..");
-const release = path.resolve(web, "../../vendor/sternbild", STERNBILD_VERSION);
 const target = path.join(web, "public/sternbild");
-
-/** Checks every file named in a folder's SHA256SUMS and returns their names. */
-async function verify(folder) {
-  const sums = await readFile(path.join(folder, "SHA256SUMS"), "utf8");
-  const names = [];
-  for (const line of sums.split("\n").filter(Boolean)) {
-    const [expected, name] = line.split(/\s+/);
-    const actual = createHash("sha256")
-      .update(await readFile(path.join(folder, name)))
-      .digest("hex");
-    if (actual !== expected)
-      throw new Error(
-        `${path.relative(path.resolve(web, "../.."), path.join(folder, name))} does not match its checksum.`,
-      );
-    names.push(name);
-  }
-  return names;
-}
-
-await verify(release);
-const design = path.join(target, "design", STERNBILD_VERSION);
-const fonts = path.join(target, "assets/fonts");
-await mkdir(design, { recursive: true });
-await mkdir(fonts, { recursive: true });
-for (const name of ["sternbild.css", "tokens.json"]) await cp(path.join(release, name), path.join(design, name));
-for (const name of await readdir(path.join(release, "fonts")))
-  await cp(path.join(release, "fonts", name), path.join(fonts, name));
 
 // The packages are resolved from this app, wherever npm placed them.
 const require = createRequire(path.join(web, "package.json"));

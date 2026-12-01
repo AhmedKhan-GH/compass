@@ -14,7 +14,6 @@ export default defineConfig([
     ".compass/**",
     "**/next-env.d.ts",
     "apps/web/public/**",
-    "vendor/**",
     "content/**",
     "services/runner/images/**",
   ]),

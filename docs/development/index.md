@@ -17,7 +17,7 @@ Local verification and build paths across workspace code, container runners, and
 
 ## Workspace Scripts and CI
 
-Root scripts in `package.json` coordinate all seven npm workspaces. `npm run check` runs ESLint, TypeScript type checks, and unit tests (`node:test` via `tsx`) without Docker. `npm run dev` compiles `.compass/content-index.json`, verifies and synchronizes Sternbild and circuit viewer assets, and starts the Next.js site on `127.0.0.1:3100`.
+Root scripts in `package.json` coordinate all seven npm workspaces. `npm run check` runs ESLint, TypeScript type checks, and unit tests (`node:test` via `tsx`) without Docker. `npm run dev` compiles `.compass/content-index.json`, synchronizes circuit viewer assets and theme stylesheets, and starts the Next.js site on `127.0.0.1:3100`.
 
 Continuous integration in `.github/workflows/ci.yml` executes two sequential jobs on Node 22. The `check` job runs `npm ci`, `npm run lint`, `npm run typecheck`, and `npm test`. The `content` job runs `npm run runner:images`, starts `npm run runner`, polls `http://127.0.0.1:3101/v1/health`, and executes `npm run test:docker` and `npm run content:check`.
 

@@ -28,9 +28,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" data-theme={DEFAULT_THEME} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        {/* The pinned Sternbild release: the roles, the display and text faces. Synced by scripts/sync-assets.mjs. */}
-        {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link rel="stylesheet" href="/sternbild/design/1.0.0/sternbild.css" />
+        {/* The pinned Sternbild release: the roles, the display and text faces from the central organization site. */}
+        <link rel="stylesheet" href="https://ahmedkhan-gh.github.io/organization/design/1.0.0/sternbild.css" />
       </head>
       <body>{children}</body>
     </html>

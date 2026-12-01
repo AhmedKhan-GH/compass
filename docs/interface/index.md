@@ -8,15 +8,15 @@ Compass builds its catalog, course browser, and exercise workspace on shared Rea
 
 ```mermaid
 flowchart LR
-    vendor["vendor/sternbild/1.0.0/"] -->|SHA-256 verify| sync["sync-assets.mjs"]
-    themes["packages/ui/src/themes/"] --> sync
+    org["Central organization Site"] -->|sternbild.css and fonts| web["@compass/web Views"]
+    themes["packages/ui/src/themes/"] --> sync["sync-assets.mjs"]
     deps["digitaljs, elkjs, Source Code Pro"] --> sync
     sync --> pub["apps/web/public/"]
-    ui["@compass/ui"] --> web["@compass/web Views"]
+    ui["@compass/ui"] --> web
     pub --> web
 ```
 
-Theme, asset verification, and component flow into the Compass web interface.
+Theme, asset synchronization, and component flow into the Compass web interface.
 
 ## Shared UI Primitives
 
@@ -50,10 +50,10 @@ Components and stylesheets reference only semantic `--sb-*` CSS custom propertie
 | Waveform and Circuit | `--sb-wave-ground`, `--sb-wave-grid`, `--sb-wave-bit`, `--sb-wave-bus`, `--sb-wave-bus-tint`, `--sb-wave-unknown`, `--sb-wave-unknown-tint`, `--sb-wave-cursor`, `--sb-circuit-ground`, `--sb-circuit-cell`, `--sb-circuit-line`, `--sb-circuit-text`, `--sb-circuit-high`, `--sb-circuit-low`, `--sb-circuit-word`, `--sb-circuit-unknown`, `--sb-circuit-selected` |
 | Marks | `--sb-mark-tile-light`, `--sb-mark-tile`, `--sb-mark-tile-dark`, `--sb-mark-tile-border`, `--sb-mark-parchment-*`, `--sb-mark-bronze-*`, `--sb-mark-interior`, `--sb-mark-hue-1` through `--sb-mark-hue-6` |
 
-## Asset Synchronization and Verification
+## Asset Synchronization
 
-`apps/web/scripts/sync-assets.mjs` runs automatically during `predev` and `prebuild` (`npm run assets -w @compass/web`). Before it copies any file, it computes SHA-256 digests for every entry in `vendor/sternbild/1.0.0/SHA256SUMS` and aborts if any checksum differs.
+Both the web application and the sandboxed circuit viewer load the pinned `1.0.0` `sternbild.css` tokens and Sternbild brand fonts from the central `organization` site.
 
-After verification succeeds, the script copies `sternbild.css`, `tokens.json`, and Sternbild fonts into `apps/web/public/sternbild/`. It also copies `packages/ui/src/themes/*.css` into `apps/web/public/sternbild/themes/` for the sandboxed circuit iframe. Finally, it copies `digitaljs`, `elkjs` with `elk-worker.min.js`, and `@fontsource/source-code-pro` into `apps/web/public/vendor/`. Both public target folders stay git-ignored.
+`apps/web/scripts/sync-assets.mjs` runs automatically during `predev` and `prebuild` (`npm run assets -w @compass/web`). The script copies `packages/ui/src/themes/*.css` into `apps/web/public/sternbild/themes/` for the sandboxed circuit iframe. It also copies `digitaljs`, `elkjs` with `elk-worker.min.js`, and `@fontsource/source-code-pro` into `apps/web/public/vendor/`. Both public target folders stay git-ignored.
 
 See [Workspace and Panes](workspace-and-panes.md) for the `code@1` exercise workstation, editor, waveform viewer, circuit iframe, and keyboard shortcuts.

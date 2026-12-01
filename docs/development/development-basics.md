@@ -154,7 +154,6 @@ The table lists the tools required for a full local build and verification pass.
 | Missing content index error in web app | `.compass/content-index.json` does not exist yet | Run `npm run content:build` or launch with `npm run dev` |
 | Runner service fails to bind port `3101` | Another process already uses `127.0.0.1:3101` | Set matching `COMPASS_RUNNER_PORT` and `COMPASS_RUNNER_URL` values |
 | Dynamic content check reports unavailable runner | Runner service is stopped or Docker image is not built | Start Docker, run `npm run runner:images`, and start `npm run runner` |
-| `sync-assets.mjs` fails checksum check | A file in `vendor/sternbild/1.0.0/` does not match `SHA256SUMS` | Restore the vendored files to match `SHA256SUMS` and rerun `npm run dev` |
 | Heading check exits `1` | A heading breaks Title Case, article, or punctuation rules | Rewrite the heading as a Title Case noun phrase without articles or colons |
 | Strict MkDocs build fails on anchor warning | An internal link targets a missing page or heading anchor | Fix the target path or anchor in Markdown and rerun `mkdocs build --strict` |
 | `uv: command not found` | `uv` is not installed on `PATH` | Install `uv` and repeat the documentation command |

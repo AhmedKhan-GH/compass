@@ -36,7 +36,6 @@ content/                  the course packs kept in this repository
   vhdl/
   systemverilog/
 tools/convert/            the converter from the legacy exercise format to an item folder
-vendor/sternbild/1.0.0/   the pinned release of the Sternbild style guide
 compass.config.toml       the content sources and the runner address
 .compass/                 build output and local data (ignored by git): the content index, the SQLite store
 ```
@@ -324,7 +323,7 @@ Each `TestResult` carries `test_code` for that single test function, and the wor
 
 ## Interface
 
-`packages/ui` uses only semantic Sternbild CSS role names (`--sb-surface`, `--sb-text`, `--sb-accent`, and state roles) and never hardcodes raw color values outside theme files. `apps/web/scripts/sync-assets.mjs` verifies `vendor/sternbild/1.0.0/SHA256SUMS` and copies Sternbild assets, theme stylesheets, DigitalJS, ELK, and Source Code Pro into `apps/web/public/` before `dev` and `build`.
+`packages/ui` uses only semantic Sternbild CSS role names (`--sb-surface`, `--sb-text`, `--sb-accent`, and state roles) and never hardcodes raw color values outside theme files. Both the web application and the circuit viewer load `sternbild.css` and Sternbild brand fonts from the central `organization` site. `apps/web/scripts/sync-assets.mjs` copies theme stylesheets, DigitalJS, ELK, and Source Code Pro into `apps/web/public/` before `dev` and `build`.
 
 The interface follows a dense workstation layout of docked panes with square corners and 1 px structural rules. The main subject of each view occupies most of the window. Controls use concise noun-phrase labels, and interface surfaces omit explanatory sentences.
 
