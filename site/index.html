@@ -15,7 +15,8 @@
 <meta property="og:image" content="https://ahmedkhan-gh.github.io/compass/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  @font-face { font-family: "Sternbild Display"; src: url("assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Sternbild Display"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Regular.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Sternbild Display Bold"; src: url("https://ahmedkhan-gh.github.io/organization/assets/fonts/SternbildDisplay-Bold.woff2") format("woff2"); font-display: swap; }
   @font-face { font-family: "Plex Condensed"; src: url("assets/fonts/IBMPlexSansCondensed-Regular.ttf") format("truetype"); font-display: swap; }
 
   /* The Sternbild palette, as on the Caliper site. */
@@ -61,6 +62,8 @@
   .brand span { font: 17px/1 var(--display); letter-spacing: .22em; padding-top: 2px; }
   nav .links { display: flex; gap: 26px; margin-left: auto; color: var(--secondary); font: 13px/1 var(--display); letter-spacing: .18em; text-transform: uppercase; }
   nav .links a:hover { color: var(--parchment); }
+  /* The Sternbild name is set in the Bold weight, as in the Sternbild lockup. */
+  nav .links .sb-name { font-family: "Sternbild Display Bold", var(--display); }
   nav .btn { padding: 10px 16px 9px; font-size: 12px; }
 
   /* Hero, lit as on the Caliper site: a fall of light from above and five beams along the seal's construction
@@ -117,7 +120,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="https://ahmedkhan-gh.github.io/organization/assets/compass-icon-minerals.svg" alt=""><span>COMPASS</span></a>
     <div class="links">
-      <a href="https://sternbild.org">Sternbild ↗</a>
+      <a class="sb-name" href="https://sternbild.org">Sternbild ↗</a>
     </div>
     <span class="btn btn-soon" role="button" aria-disabled="true" title="Download in preparation">Download</span>
   </div>
