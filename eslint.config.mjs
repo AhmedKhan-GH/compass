@@ -10,6 +10,7 @@ export default defineConfig([
     "**/.next/**",
     "**/out/**",
     "**/dist/**",
+    "build/**",
     ".compass/**",
     "**/next-env.d.ts",
     "apps/web/public/**",
